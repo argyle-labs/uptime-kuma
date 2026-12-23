@@ -13,5 +13,5 @@ fn main() -> plugin_toolkit::anyhow::Result<()> {
     Plugin::named("uptime-kuma")
         .version(env!("CARGO_PKG_VERSION"))
         .service(UptimeKumaBackend::new("uptime-kuma"))
-        .serve(&plugin_toolkit::tool_registry::INVENTORY_DISPATCHER)
+        .serve()
 }
