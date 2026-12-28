@@ -11,7 +11,6 @@ use uptime_kuma::UptimeKumaBackend;
 
 fn main() -> plugin_toolkit::anyhow::Result<()> {
     Plugin::named("uptime-kuma")
-        .version(env!("CARGO_PKG_VERSION"))
         .service(UptimeKumaBackend::new("uptime-kuma"))
         .serve()
 }
