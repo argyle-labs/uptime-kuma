@@ -1,16 +1,8 @@
-//! Dynamic (subprocess) entrypoint for the uptime-kuma plugin.
-//!
-//! A single-facet `service` plugin: the [`Plugin`](plugin_toolkit::plugin::Plugin)
-//! builder registers the [`ServiceBackend`] and emits all the wire dispatch, so
-//! the plugin hand-writes no op strings and owns no runtime — it reaches orca
-//! only through the socket.
 plugin_toolkit::instrument::bootstrap!();
-
-use plugin_toolkit::plugin::Plugin;
-use uptime_kuma::UptimeKumaBackend;
+use plugin_toolkit::plugin::PluginServer;
 
 fn main() -> plugin_toolkit::anyhow::Result<()> {
-    Plugin::named("uptime-kuma")
-        .service(UptimeKumaBackend::new("uptime-kuma"))
+    PluginServer::named("uptime-kuma", plugin_toolkit::plugin_version!())
+        .service(uptime_kuma::UptimeKumaBackend::new("uptime-kuma"))
         .serve()
 }
